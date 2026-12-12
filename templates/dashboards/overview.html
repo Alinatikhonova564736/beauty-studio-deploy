@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Обзор системы{% endblock %}
+{% block content %}
+<h2 class="page-title">Обзор системы</h2>
+
+<div class="row row-cards">
+    {% include 'components/stat_card.html' with title="Факультеты" value=total_departments icon='<i class="ti ti-building"></i>' color="blue" %}
+    {% include 'components/stat_card.html' with title="Учебные группы" value=total_groups icon='<i class="ti ti-users"></i>' color="green" %}
+    {% include 'components/stat_card.html' with title="Курсы" value=total_courses icon='<i class="ti ti-book"></i>' color="orange" %}
+    {% include 'components/stat_card.html' with title="Пользователи" value=total_students icon='<i class="ti ti-user"></i>' color="purple" %}
+</div>
+{% endblock %}

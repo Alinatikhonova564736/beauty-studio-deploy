@@ -1,0 +1,16 @@
+<!-- templates/components/stat_card.html -->
+<div class="col-sm-6 col-xl-3">
+  <div class="card card-sm">
+    <div class="card-body">
+      <div class="row align-items-center">
+        <div class="col-auto">
+          <span class="bg-{{ color }} text-white avatar">{{ icon|safe }}</span>
+        </div>
+        <div class="col">
+          <div class="font-weight-medium">{{ title }}</div>
+          <div class="text-secondary">{{ value }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

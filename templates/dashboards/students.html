@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block title %}Студенты и курсы{% endblock %}
+{% block content %}
+<h2 class="page-title">Студенты и курсы</h2>
+
+<div class="row row-cards">
+    {% include 'components/stat_card.html' with title="Всего пользователей" value=total_users icon='<i class="ti ti-users"></i>' color="blue" %}
+    {% include 'components/stat_card.html' with title="С группой" value=students_with_group icon='<i class="ti ti-check"></i>' color="green" %}
+    {% include 'components/stat_card.html' with title="Без группы" value=students_without_group icon='<i class="ti ti-x"></i>' color="red" %}
+    {% include 'components/stat_card.html' with title="Топ по курсам" value=top_dept_by_courses.name|default:"—" icon='<i class="ti ti-award"></i>' color="orange" %}
+    {% include 'components/stat_card.html' with title="Топ по группам" value=top_dept_by_groups.name|default:"—" icon='<i class="ti ti-award"></i>' color="purple" %}
+</div>
+
+<div class="row row-cards mt-3">
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">Распределение студентов по группам</h3>
+            </div>
+            <div class="card-body">
+                <div id="pieChart"></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">Курсы по факультетам</h3>
+            </div>
+            <div class="card-body">
+                <div id="coursesPieChart"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{{ pie_data|json_script:"pie-data" }}
+{{ courses_by_dept|json_script:"courses-data" }}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const pie = JSON.parse(document.getElementById('pie-data').textContent);
+    const courses = JSON.parse(document.getElementById('courses-data').textContent);
+
+    // Уничтожаем старые графики
+    if (window.pieChartInstance) window.pieChartInstance.destroy();
+    if (window.coursesPieChartInstance) window.coursesPieChartInstance.destroy();
+
+    window.pieChartInstance = new ApexCharts(document.querySelector("#pieChart"), {
+        chart: { type: 'donut', height: 300 },
+        series: pie.series,
+        labels: pie.labels,
+        colors: ['#2fb344', '#d63939'],
+    });
+    window.pieChartInstance.render();
+
+    window.coursesPieChartInstance = new ApexCharts(document.querySelector("#coursesPieChart"), {
+        chart: { type: 'pie', height: 300 },
+        series: courses.map(c => c.courses_count),
+        labels: courses.map(c => c.name),
+    });
+    window.coursesPieChartInstance.render();
+});
+</script>
+{% endblock %}
+{% endblock %}

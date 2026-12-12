@@ -1,0 +1,89 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Бьюти-студия · Мои записи</title>
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/@tabler/core@latest/dist/css/tabler.min.css">
+    <style>
+        .badge { min-width: 130px; }
+        .event-item {
+            border-left: 3px solid #206bc4;
+            padding: 8px 12px;
+            margin-bottom: 8px;
+            background: #f8fafc;
+            border-radius: 4px;
+        }
+        .event-item small { color: #64748b; }
+    </style>
+</head>
+<body>
+<div class="page">
+    <div class="page-wrapper">
+        <div class="container-xl py-4">
+            <h1 class="mb-4">🌸 Мои записи в бьюти-студию</h1>
+
+            {% csrf_token %}
+            <div id="message" role="status" aria-live="polite"></div>
+
+            <div class="card mb-4">
+                <div class="card-body">
+                    <form id="booking-form">
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label class="form-label">Услуга</label>
+                                <select id="service" class="form-select" required></select>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Мастер (необязательно)</label>
+                                <select id="master" class="form-select"></select>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Дата и время</label>
+                                <input id="appointment_date" type="datetime-local"
+                                       class="form-control" required>
+                            </div>
+                            <div class="col-md-2 d-flex align-items-end">
+                                <button class="btn btn-primary w-100" type="submit">
+                                    Записаться
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Список записей</h2>
+                </div>
+                <div class="card-body">
+                    <div class="row g-2 mb-3">
+                        <div class="col-md-4">
+                            <select id="status-filter" class="form-select">
+                                <option value="">Все статусы</option>
+                                <option value="pending">Ожидают</option>
+                                <option value="assigned">Мастер назначен</option>
+                                <option value="confirmed">Подтверждены</option>
+                                <option value="completed">Завершены</option>
+                                <option value="cancelled">Отменены</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <select id="master-filter" class="form-select">
+                                <option value="">Все мастера</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="bookings-list"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@tabler/core@latest/dist/js/tabler.min.js"></script>
+<script src="{% static 'appointments/app.js' %}"></script>
+</body>
+</html>

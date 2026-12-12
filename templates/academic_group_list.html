@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}Учебные группы{% endblock %}
+{% block content %}
+<div class="page-header d-print-none">
+    <div class="row align-items-center">
+        <div class="col">
+            <h2 class="page-title">Учебные группы</h2>
+        </div>
+        <div class="col-auto ms-auto d-print-none">
+            <input type="text" id="tableSearch" class="form-control" placeholder="Поиск...">
+        </div>
+    </div>
+</div>
+<div class="card">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-vcenter card-table table-striped">
+                <thead>
+                    <tr>
+                        <th>Название</th>
+                        <th>Факультет</th>
+                        {% if user.is_staff %}
+                        <th class="w-1">Действия</th>
+                        {% endif %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in object_list %}
+                    <tr data-table-search>
+                        <td>{{ item.name }}</td>
+                        <td>{{ item.department.name }}</td>
+                        {% if user.is_staff %}
+                        <td>
+                            <a href="{% url 'academic_group_update' item.pk %}" class="btn btn-sm btn-primary">Изменить</a>
+                            <a href="{% url 'academic_group_delete' item.pk %}" class="btn btn-sm btn-danger">Удалить</a>
+                        </td>
+                        {% endif %}
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

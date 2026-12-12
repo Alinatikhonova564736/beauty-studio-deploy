@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% block title %}Факультеты{% endblock %}
+{% block content %}
+<h2 class="page-title">Аналитика факультетов</h2>
+
+<!-- Фильтр -->
+<form method="get" class="row g-2 mb-3">
+    <div class="col-auto">
+        <select name="dept_id" class="form-select">
+            <option value="">Все факультеты</option>
+            {% for d in all_departments %}
+                <option value="{{ d.id }}" {% if d.id|stringformat:"s" == selected_dept %}selected{% endif %}>{{ d.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-auto">
+        <button class="btn btn-primary">Применить фильтр</button>
+        <a href="{% url 'dashboard_departments' %}" class="btn btn-outline-secondary">Сбросить</a>
+    </div>
+</form>
+
+<!-- Графики -->
+<div class="row row-cards">
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">Группы по факультетам</h3>
+            </div>
+            <div class="card-body">
+                <div id="groupsChart"></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">Курсы по факультетам</h3>
+            </div>
+            <div class="card-body">
+                <div id="coursesChart"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{{ chart_data|json_script:"chart-data" }}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const data = JSON.parse(document.getElementById('chart-data').textContent);
+
+    // Уничтожаем старые графики если есть
+    if (window.groupsChartInstance) window.groupsChartInstance.destroy();
+    if (window.coursesChartInstance) window.coursesChartInstance.destroy();
+
+    window.groupsChartInstance = new ApexCharts(document.querySelector("#groupsChart"), {
+        chart: { type: 'bar', height: 300 },
+        series: [{ name: 'Группы', data: data.groups }],
+        xaxis: { categories: data.labels },
+        colors: ['#206bc4'],
+    });
+    window.groupsChartInstance.render();
+
+    window.coursesChartInstance = new ApexCharts(document.querySelector("#coursesChart"), {
+        chart: { type: 'bar', height: 300 },
+        series: [{ name: 'Курсы', data: data.courses }],
+        xaxis: { categories: data.labels },
+        colors: ['#fb8c00'],
+    });
+    window.coursesChartInstance.render();
+});
+</script>
+{% endblock %}
+{% endblock %}
