@@ -1,13 +1,13 @@
 from django.urls import path, include
 from rest_framework.routers import DefaultRouter
-from .views import dashboard, ServiceViewSet, MasterViewSet, BookingViewSet
+
+from . import views
 
 router = DefaultRouter()
-router.register("services", ServiceViewSet, basename="services")
-router.register("masters", MasterViewSet, basename="masters")
-router.register("bookings", BookingViewSet, basename="bookings")
+router.register(r"api/services", views.ServiceViewSet, basename="service")
+router.register(r"api/masters", views.MasterViewSet, basename="master")
+router.register(r"api/bookings", views.BookingViewSet, basename="booking")
 
 urlpatterns = [
-    path("", dashboard, name="dashboard"),
-    path("api/", include(router.urls)),
+    path("", include(router.urls)),
 ]

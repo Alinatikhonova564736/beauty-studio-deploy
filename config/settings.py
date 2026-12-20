@@ -13,6 +13,18 @@ from pathlib import Path
 import os
 import dj_database_url
 from django.core.exceptions import ImproperlyConfigured
+from django.contrib import admin
+from django.urls import path, include
+from django.http import JsonResponse
+
+def healthz(request):
+    return JsonResponse({"status": "ok"})
+
+urlpatterns = [
+    path("healthz/", healthz),
+    path("admin/", admin.site.urls),
+    path("", include("appointments.urls")),  # ← обязательно!
+]
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
