@@ -1,10 +1,12 @@
 from django.contrib import admin
 from django.urls import path, include
-from django.views.generic.base import RedirectView
+from django.http import JsonResponse
+
+def healthz(request):
+    return JsonResponse({"status": "ok"})
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
-    path('accounts/', include('accounts.urls')),
-    path('', RedirectView.as_view(pattern_name='profile', permanent=False), name='home'),
-    path("appointments/", include("appointments.urls")),  # <-- наш интерфейс
+    path("healthz/", healthz),
+    path("admin/", admin.site.urls),
+    path("", include("appointments.urls")),  
 ]
